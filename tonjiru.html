@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>具沢山豚汁のレシピ</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700&family=Noto+Sans+JP:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5efe6;
+    --bg-warm: #ede3d3;
+    --text: #3a2e26;
+    --text-light: #6b5b50;
+    --accent: #c0583a;
+    --accent-soft: #d4856e;
+    --border: #c9b99a;
+    --highlight: #fff8f0;
+    --green: #5a7247;
+    --green-soft: #8a9e6f;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 300;
+    line-height: 1.9;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Subtle texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 3px,
+        rgba(160, 130, 90, 0.02) 3px,
+        rgba(160, 130, 90, 0.02) 4px
+      );
+    pointer-events: none;
+    z-index: 100;
+  }
+
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 60px 32px 100px;
+  }
+
+  /* Header */
+  header {
+    text-align: center;
+    margin-bottom: 56px;
+    animation: fadeUp 0.8s ease-out;
+  }
+
+  .label {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-family: 'Zen Old Mincho', serif;
+    font-weight: 700;
+    font-size: clamp(2.4rem, 6vw, 3.4rem);
+    line-height: 1.3;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    color: var(--text-light);
+    letter-spacing: 0.5px;
+  }
+
+  .divider {
+    width: 48px;
+    height: 2px;
+    background: var(--accent);
+    margin: 28px auto;
+    border-radius: 1px;
+  }
+
+  /* Info bar */
+  .info-bar {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 56px;
+    animation: fadeUp 0.8s ease-out 0.15s both;
+  }
+
+  .info-item {
+    text-align: center;
+  }
+
+  .info-item .num {
+    font-family: 'Zen Old Mincho', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+    line-height: 1.2;
+  }
+
+  .info-item .unit {
+    font-size: 12px;
+    color: var(--text-light);
+    letter-spacing: 1px;
+  }
+
+  /* Sections */
+  section {
+    margin-bottom: 52px;
+  }
+
+  h2 {
+    font-family: 'Zen Old Mincho', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 24px;
+    padding-left: 16px;
+    border-left: 3px solid var(--accent);
+    line-height: 1.4;
+  }
+
+  /* Ingredients */
+  .ingredients-section {
+    animation: fadeUp 0.8s ease-out 0.3s both;
+  }
+
+  .ingredients-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .ingredient {
+    background: var(--highlight);
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    transition: background 0.2s;
+  }
+
+  .ingredient:hover {
+    background: #fff;
+  }
+
+  .ingredient .name {
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  .ingredient .amount {
+    color: var(--text-light);
+    font-size: 13px;
+    white-space: nowrap;
+    margin-left: 12px;
+  }
+
+  .ingredient.full-width {
+    grid-column: 1 / -1;
+  }
+
+  /* Prep */
+  .prep-section {
+    animation: fadeUp 0.8s ease-out 0.45s both;
+  }
+
+  .cut-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .cut-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 16px;
+    background: var(--highlight);
+    border-radius: 6px;
+    font-size: 14px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .cut-list li:hover {
+    transform: translateX(4px);
+    box-shadow: -2px 0 0 var(--accent-soft);
+  }
+
+  .cut-list li .veg {
+    font-weight: 600;
+    color: var(--green);
+    min-width: 100px;
+    flex-shrink: 0;
+  }
+
+  .cut-list li .desc {
+    color: var(--text-light);
+  }
+
+  /* Steps */
+  .steps-section {
+    animation: fadeUp 0.8s ease-out 0.6s both;
+  }
+
+  .step {
+    position: relative;
+    padding: 24px 24px 24px 72px;
+    margin-bottom: 16px;
+    background: var(--highlight);
+    border-radius: 8px;
+    font-size: 14.5px;
+    color: var(--text);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .step:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(58, 46, 38, 0.06);
+  }
+
+  .step-num {
+    position: absolute;
+    left: 20px;
+    top: 22px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-family: 'Zen Old Mincho', serif;
+    font-weight: 700;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .step p { line-height: 1.85; }
+
+  /* Tips */
+  .tips-section {
+    animation: fadeUp 0.8s ease-out 0.75s both;
+  }
+
+  .tips-box {
+    background: linear-gradient(135deg, var(--bg-warm), var(--highlight));
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 28px 28px 28px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tips-box::before {
+    content: '💡';
+    position: absolute;
+    top: -10px;
+    right: 16px;
+    font-size: 56px;
+    opacity: 0.12;
+  }
+
+  .tip {
+    font-size: 14px;
+    color: var(--text);
+    margin-bottom: 14px;
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.85;
+  }
+
+  .tip:last-child { margin-bottom: 0; }
+
+  .tip::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green-soft);
+  }
+
+  /* Footer deco */
+  .footer-deco {
+    text-align: center;
+    margin-top: 64px;
+    color: var(--border);
+    font-family: 'Zen Old Mincho', serif;
+    font-size: 20px;
+    letter-spacing: 16px;
+    animation: fadeUp 0.8s ease-out 0.9s both;
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Responsive */
+  @media (max-width: 540px) {
+    .page { padding: 40px 20px 80px; }
+    .ingredients-grid { grid-template-columns: 1fr; }
+    .info-bar { gap: 24px; }
+    .cut-list li .veg { min-width: 80px; }
+    .step { padding-left: 64px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <header>
+    <div class="label">— Recipe —</div>
+    <h1>具沢山の豚汁</h1>
+    <p class="subtitle">根菜ときのこの旨みたっぷり、心も体もあたたまる一杯</p>
+    <div class="divider"></div>
+  </header>
+
+  <div class="info-bar">
+    <div class="info-item">
+      <span class="num">15</span>
+      <span class="unit">分（下ごしらえ）</span>
+    </div>
+    <div class="info-item">
+      <span class="num">20</span>
+      <span class="unit">分（煮込み）</span>
+    </div>
+    <div class="info-item">
+      <span class="num">3〜4</span>
+      <span class="unit">人前</span>
+    </div>
+  </div>
+
+  <!-- 材料 -->
+  <section class="ingredients-section">
+    <h2>材料</h2>
+    <div class="ingredients-grid">
+      <div class="ingredient">
+        <span class="name">冷凍豚こま</span>
+        <span class="amount">200g</span>
+      </div>
+      <div class="ingredient">
+        <span class="name">大根</span>
+        <span class="amount">1/4本</span>
+      </div>
+      <div class="ingredient">
+        <span class="name">にんじん</span>
+        <span class="amount">1/2本</span>
+      </div>
+      <div class="ingredient">
+        <span class="name">れんこん</span>
+        <span class="amount">小1節</span>
+      </div>
+      <div class="ingredient">
+        <span class="name">たまねぎ</span>
+        <span class="amount">1/2個</span>
+      </div>
+      <div class="ingredient">
+        <span class="name">白菜</span>
+        <span class="amount">2〜3枚</span>
+      </div>
+      <div class="ingredient">
+        <span class="name">しめじ</span>
+        <span class="amount">1/2パック</span>
+      </div>
+      <div class="ingredient">
+        <span class="name">えのき</span>
+        <span class="amount">1/2パック</span>
+      </div>
+      <div class="ingredient full-width">
+        <span class="name">青ねぎ</span>
+        <span class="amount">2〜3本（仕上げ用）</span>
+      </div>
+      <div class="ingredient">
+        <span class="name">味噌</span>
+        <span class="amount">大さじ3</span>
+      </div>
+      <div class="ingredient">
+        <span class="name">ごま油</span>
+        <span class="amount">大さじ1</span>
+      </div>
+      <div class="ingredient">
+        <span class="name">水</span>
+        <span class="amount">600ml</span>
+      </div>
+      <div class="ingredient full-width">
+        <span class="name">顆粒だし（ほんだし等）</span>
+        <span class="amount">小さじ1〜2</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 下ごしらえ -->
+  <section class="prep-section">
+    <h2>下ごしらえ</h2>
+    <ul class="cut-list">
+      <li>
+        <span class="veg">豚こま</span>
+        <span class="desc">解凍して一口大に切る（半解凍でもOK）</span>
+      </li>
+      <li>
+        <span class="veg">大根・にんじん</span>
+        <span class="desc">いちょう切り（5mm厚）</span>
+      </li>
+      <li>
+        <span class="veg">れんこん</span>
+        <span class="desc">薄めの半月切り → 水にさらしてアク抜き</span>
+      </li>
+      <li>
+        <span class="veg">たまねぎ</span>
+        <span class="desc">薄切り</span>
+      </li>
+      <li>
+        <span class="veg">白菜</span>
+        <span class="desc">芯は1cm幅、葉はざく切り</span>
+      </li>
+      <li>
+        <span class="veg">しめじ・えのき</span>
+        <span class="desc">石づきを落としてほぐす</span>
+      </li>
+      <li>
+        <span class="veg">青ねぎ</span>
+        <span class="desc">小口切り（仕上げ用）</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 作り方 -->
+  <section class="steps-section">
+    <h2>作り方</h2>
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <p>鍋にごま油を中火で熱し、豚こまを炒める。色が変わるまでほぐしながら火を通す。</p>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <p>大根・にんじん・れんこんを加え、油が全体に回るまで1〜2分炒める。続けて玉ねぎ・白菜の芯を加えてさっと炒め合わせる。</p>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <p>水600mlを注ぎ、沸騰したらアクを丁寧に取り除く。蓋をして弱めの中火で10〜12分、根菜に竹串がスッと通るまで煮る。</p>
+    </div>
+
+    <div class="step">
+      <div class="step-num">4</div>
+      <p>しめじ・えのき・白菜の葉を加え、さらに2〜3分煮る。顆粒だしを加えてひと混ぜ。</p>
+    </div>
+
+    <div class="step">
+      <div class="step-num">5</div>
+      <p>火を弱め、味噌を溶き入れる。味見をして好みの濃さに調整したら、煮立たせずに火を止める。器に盛り、青ねぎを散らして完成。</p>
+    </div>
+  </section>
+
+  <!-- コツ -->
+  <section class="tips-section">
+    <h2>おいしく作るコツ</h2>
+    <div class="tips-box">
+      <div class="tip">
+        ごま油で豚肉と根菜を最初にしっかり炒めることで、コクと香ばしさが格段にアップします。
+      </div>
+      <div class="tip">
+        味噌は沸騰させると風味が飛んでしまうので、必ず火を弱めてから溶き入れ、そのあとは煮立たせないこと。
+      </div>
+      <div class="tip">
+        れんこんのシャキシャキ食感と、しめじ・えのき2種のきのこの旨みで、出汁いらずの深い味わいに。
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-deco">◇ ◇ ◇</div>
+
+</div>
+
+</body>
+</html>
